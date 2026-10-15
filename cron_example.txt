@@ -1,0 +1,23 @@
+# Termux SIEM - Example Cron Jobs
+# Add these to your crontab with: crontab -e
+
+# ==== DAILY SCANS ====
+# Run full SIEM dashboard at 2 AM daily
+0 2 * * * ~/siem/scripts/security_dashboard.sh
+
+# ==== THREAT INTELLIGENCE ====
+# Update hash database every 6 hours
+0 */6 * * * ~/siem/scripts/update_threat_intel.sh
+
+# ==== QUICK SCANS ====
+# Run suspicious file scan every 12 hours
+0 */12 * * * ~/siem/scripts/scan_suspicious.sh
+
+# ==== LOG MONITORING ====
+# Check for login activity every hour
+0 * * * * ~/siem/scripts/log_monitor.sh
+
+# ==== CUSTOMIZATION ====
+# Add your own cron jobs below.
+# Example: Run at startup (requires Termux:Boot)
+# @reboot ~/siem/scripts/security_dashboard.sh

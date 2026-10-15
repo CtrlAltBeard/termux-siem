@@ -1,0 +1,53 @@
+#!/bin/bash
+# SIEM Configuration - Clean and Minimal
+
+# --- DIRECTORIES ---
+export SIEM_DIR="$HOME/siem"
+export SIEM_SCRIPTS_DIR="$SIEM_DIR/scripts"
+export SIEM_LOGS_DIR="$SIEM_DIR/logs"
+export QUARANTINE_DIR="$SIEM_DIR/quarantine"
+export THREAT_INTEL_DIR="$SIEM_DIR/intel"
+export INTEGRITY_LOGS_DIR="$SIEM_LOGS_DIR/integrity_logs"
+
+# --- SCAN DIRECTORIES (external) ---
+export SCAN_DIRS=(
+    "$HOME/storage/downloads"
+    "$HOME/storage/dcim"
+    "$HOME/storage/pictures"
+    "$HOME/storage/music"
+    "$HOME/storage/movies"
+    "$HOME/storage/documents"
+)
+
+# --- LOG FILES ---
+export PERMISSION_AUDIT_LOG="$SIEM_LOGS_DIR/permission_auditor_$(date +%Y-%m-%d).log"
+export SUSPICIOUS_SCAN_LOG="$SIEM_LOGS_DIR/suspicious_scan_$(date +%Y-%m-%d).log"
+export SENSITIVE_CLEANER_LOG="$SIEM_LOGS_DIR/sensitive_cleaner_$(date +%Y-%m-%d).log"
+export DAILY_SECURITY_REPORT_LOG="$SIEM_LOGS_DIR/daily_security_report_$(date +%Y-%m-%d).log"
+export INTEGRITY_CHECKER_LOG="$SIEM_LOGS_DIR/integrity_checker_$(date +%Y-%m-%d).log"
+export LOG_MONITOR_LOG="$SIEM_LOGS_DIR/login_monitor_$(date +%Y-%m-%d).log"
+export SECURITY_DASHBOARD_LOG="$SIEM_LOGS_DIR/security_dashboard.log"
+export CLEANUP_LOG="$SIEM_LOGS_DIR/cleanup_$(date +%Y-%m-%d).log"
+export CLIPBOARD_LOG="$SIEM_LOGS_DIR/clipboard_$(date +%Y-%m-%d).log"
+export VPN_MONITOR_LOG="$SIEM_LOGS_DIR/vpn_monitor_$(date +%Y-%m-%d).log"
+export NETWORK_MONITOR_LOG="$SIEM_LOGS_DIR/network_monitor_$(date +%Y-%m-%d).log"
+export PROCESS_MONITOR_LOG="$SIEM_LOGS_DIR/process_monitor_$(date +%Y-%m-%d).log"
+
+# --- ALERTS ---
+export PERMISSION_ALERTS_FILE="$SIEM_LOGS_DIR/permission_alerts.log"
+
+# --- THREAT INTELLIGENCE ---
+export THREAT_INTEL_URL="https://raw.githubusercontent.com/romainmarcoux/malicious-hash/main/full-hash-sha256-aa.txt"
+export THREAT_INTEL_DB="$THREAT_INTEL_DIR/malicious_hashes.txt"
+export THREAT_INTEL_UPDATE_INTERVAL_DAYS=7
+
+# --- SUSPICIOUS PATTERNS ---
+export SUSPICIOUS_PATTERNS=(
+    "*malware*"
+    "*virus*"
+    "*hack*"
+    "*suspicious*"
+    ".hidden_*"
+    "*.apk"
+    "*.dex"
+)

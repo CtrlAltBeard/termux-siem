@@ -1,0 +1,7 @@
+# Ignore logs and temporary files
+logs/
+quarantine/
+intel/
+*.tmp
+*.log
+*.bak
